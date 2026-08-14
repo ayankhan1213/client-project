@@ -1,0 +1,128 @@
+@import "tailwindcss";
+
+@theme {
+  /* ─── Primary Brand Colors ─────────────────── */
+  --color-primary:        #14213D;
+  --color-primary-light:  #1e2f57;   /* slightly lighter navy for hover */
+  --color-primary-dark:   #14213D;
+
+  /* ─── Accent (white-based) ──────────────────── */
+  --color-accent:         #ffffff;
+  --color-accent-hover:   rgba(255,255,255,0.85);
+  --color-accent-light:   rgba(255,255,255,0.12);
+
+  /* ─── Neutral Shades ────────────────────────── */
+  --color-neutral-dark:   #14213D;
+  --color-neutral-light:  #ffffff;
+  --color-neutral-slate:  #f8fafc;
+
+  /* ─── Typography ────────────────────────────── */
+  --font-sans:    'Outfit', 'Inter', system-ui, sans-serif;
+  --font-display: 'Outfit', system-ui, sans-serif;
+}
+
+/* ─── Global Base Styles ───────────────────────────────────── */
+@layer base {
+  html {
+    scroll-behavior: smooth;
+    -webkit-tap-highlight-color: transparent;
+  }
+
+  /* Cursor pointer on ALL interactive elements */
+  a,
+  button,
+  [role="button"],
+  input[type="button"],
+  input[type="submit"],
+  input[type="reset"],
+  label[for],
+  select,
+  summary,
+  [tabindex]:not([tabindex="-1"]) {
+    cursor: pointer;
+  }
+
+  /* Focus ring */
+  :focus-visible {
+    outline: 2px solid #14213D;
+    outline-offset: 2px;
+  }
+}
+
+/* ─── Scrollbar ────────────────────────────────────────────── */
+::-webkit-scrollbar        { width: 8px; }
+::-webkit-scrollbar-track  { background: #f1f5f9; }
+::-webkit-scrollbar-thumb  {
+  background: #14213D;
+  border-radius: 4px;
+  border: 2px solid #f1f5f9;
+}
+::-webkit-scrollbar-thumb:hover { background: #1e2f57; }
+
+/* ─── Number Input Spinner Hide ────────────────────────────── */
+input[type="number"]::-webkit-inner-spin-button,
+input[type="number"]::-webkit-outer-spin-button {
+  -webkit-appearance: none;
+  margin: 0;
+}
+input[type="number"] {
+  -moz-appearance: textfield;
+  appearance: textfield;
+}
+
+/* ─── Glassmorphism Helpers ────────────────────────────────── */
+.glassmorphism {
+  background: rgba(255, 255, 255, 0.75);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  border: 1px solid rgba(255, 255, 255, 0.25);
+}
+
+.dark-glassmorphism {
+  background: rgba(20, 33, 61, 0.88);
+  backdrop-filter: blur(16px);
+  -webkit-backdrop-filter: blur(16px);
+  border: 1px solid rgba(255, 255, 255, 0.08);
+}
+
+/* ─── Dot Grid Decoration ──────────────────────────────────── */
+.dot-grid {
+  background-image: radial-gradient(#14213D22 1px, transparent 1px);
+  background-size: 20px 20px;
+}
+
+/* ─── Fade-In Utility ──────────────────────────────────────── */
+@keyframes fadeIn {
+  from { opacity: 0; }
+  to   { opacity: 1; }
+}
+.animate-fade-in {
+  animation: fadeIn 0.4s ease-out forwards;
+}
+
+/* ─── BUTTON BASE — #14213D bg, white text, hover = lighter navy */
+.btn-primary {
+  display:         inline-flex;
+  align-items:     center;
+  justify-content: center;
+  gap:             0.5rem;
+  padding:         0.625rem 1.5rem;
+  background:      #14213D;
+  color:           #ffffff;
+  font-weight:     700;
+  font-size:       0.75rem;
+  letter-spacing:  0.1em;
+  text-transform:  uppercase;
+  border-radius:   0.75rem;
+  border:          none;
+  cursor:          pointer;
+  transition:      background 0.2s ease, box-shadow 0.2s ease, transform 0.1s ease;
+  box-shadow:      0 4px 14px rgba(20,33,61,0.25);
+}
+.btn-primary:hover {
+  background:  #1e2f57;
+  box-shadow:  0 6px 20px rgba(20,33,61,0.35);
+}
+.btn-primary:active {
+  transform: scale(0.97);
+}
